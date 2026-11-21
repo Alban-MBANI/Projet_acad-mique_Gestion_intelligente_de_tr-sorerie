@@ -4,74 +4,83 @@ import unittest
 from datetime import date
 from decimal import Decimal
 
-from models.compte_bancaire import CompteBancaire
-from models.transaction import Transaction, TypeTransaction, CategorieTransaction
+from models.transaction import (
+    Transaction,
+    TypeTransaction,
+    CategorieTransaction
+)
 
 
-class TestCompteBancaire(unittest.TestCase):
+class TestTransaction(unittest.TestCase):
 
-    def setUp(self):
-        """Prépare un compte avant chaque test."""
-
-        self.compte = CompteBancaire(
-            numero="FR001",
-            nom="Compte principal",
-            solde_initial=10000
-        )
-
-    def test_creation_compte(self):
-        self.assertEqual(self.compte.numero, "FR001")
-        self.assertEqual(self.compte.nom, "Compte principal")
-        self.assertEqual(self.compte.solde, Decimal("10000"))
-
-    def test_ajouter_recette(self):
-        recette = Transaction(
-            montant=3000,
+    def test_creation_recette(self):
+        transaction = Transaction(
+            montant=Decimal("500"),
             type_transaction=TypeTransaction.RECETTE,
             date_operation=date(2026, 11, 18),
-            categorie=CategorieTransaction.VENTE,  # Utilisation de l'Enum
-            description="Paiement client"
+            categorie=CategorieTransaction.VENTE,
+            description="Vente de produits"
         )
 
-        self.compte.ajouter_transaction(recette)
+        self.assertEqual(transaction.montant, Decimal("500"))
+        self.assertEqual(
+            transaction.type_transaction,
+            TypeTransaction.RECETTE
+        )
 
-        self.assertEqual(self.compte.solde, Decimal("13000"))
-
-    def test_ajouter_depense(self):
-        depense = Transaction(
-            montant=2000,
+    def test_creation_depense(self):
+        transaction = Transaction(
+            montant=Decimal("200"),
             type_transaction=TypeTransaction.DEPENSE,
             date_operation=date(2026, 11, 18),
-            categorie=CategorieTransaction.LOYER,  # Utilisation de l'Enum
-            description="Paiement loyer"
+            categorie=CategorieTransaction.LOYER,
+            description="Paiement du loyer"
         )
 
-        self.compte.ajouter_transaction(depense)
+        self.assertEqual(transaction.montant, Decimal("200"))
+        self.assertEqual(
+            transaction.type_transaction,
+            TypeTransaction.DEPENSE
+        )
 
-        self.assertEqual(self.compte.solde, Decimal("8000"))
-
-    def test_historique_transactions(self):
-        recette = Transaction(
-            montant=1000,
+    def test_montant_signe_recette(self):
+        transaction = Transaction(
+            montant=Decimal("500"),
             type_transaction=TypeTransaction.RECETTE,
             date_operation=date(2026, 11, 18),
-            categorie=CategorieTransaction.VENTE,  # Utilisation de l'Enum
-            description="Vente produit"
+            categorie=CategorieTransaction.VENTE,
+            description="Vente"
         )
 
-        self.compte.ajouter_transaction(recette)
+        self.assertEqual(
+            transaction.obtenir_montant_signe(),
+            Decimal("500")
+        )
 
-        self.assertEqual(len(self.compte.transactions), 1)
+    def test_montant_signe_depense(self):
+        transaction = Transaction(
+            montant=Decimal("200"),
+            type_transaction=TypeTransaction.DEPENSE,
+            date_operation=date(2026, 11, 18),
+            categorie=CategorieTransaction.LOYER,
+            description="Loyer"
+        )
 
-    def test_transaction_invalide(self):
-        with self.assertRaises(TypeError):
-            self.compte.ajouter_transaction("1000")
+        self.assertEqual(
+            transaction.obtenir_montant_signe(),
+            Decimal("-200")
+        )
 
-    def test_solde_initial_negatif(self):
+    def test_montant_negatif_refuse(self):
         with self.assertRaises(ValueError):
-            CompteBancaire("FR002", "Secondaire", -500)
+            Transaction(
+                montant=Decimal("-100"),
+                type_transaction=TypeTransaction.DEPENSE,
+                date_operation=date(2026, 11, 18),
+                categorie=CategorieTransaction.LOYER,
+                description="Loyer"
+            )
 
 
 if __name__ == "__main__":
     unittest.main()
-    

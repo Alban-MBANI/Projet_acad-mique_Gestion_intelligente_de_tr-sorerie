@@ -1,0 +1,28 @@
+{
+    "compte": {
+        "numero": "001",
+        "nom": "Compte professionnel",
+        "solde_initial": "10000",
+        "transactions": [
+            {
+                "montant": "1500",
+                "type_transaction": "recette",
+                "date_operation": "2026-10-23",
+                "categorie": "Fournisseur",
+                "description": "achat du matériel"
+            }
+        ]
+    },
+    "factures": [
+        {
+            "numero": "FCS2600020",
+            "type_facture": "Fournisseur",
+            "tiers": "ele44",
+            "montant": "1000",
+            "date_emission": "2026-11-18",
+            "date_echeance": "2027-02-20",
+            "description": "materiel electrique",
+            "montant_paye": "0"
+        }
+    ]
+}
