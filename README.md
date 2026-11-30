@@ -88,7 +88,7 @@ classDiagram
         +Decimal solde_initial
         +list~Transaction~ transactions
         +Decimal solde
-        +ajouter_transaction(transaction)
+        +ajouter transaction(transaction)
     }
 
     class Transaction {
