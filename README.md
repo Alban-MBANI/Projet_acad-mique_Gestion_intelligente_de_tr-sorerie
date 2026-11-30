@@ -62,6 +62,9 @@ SmartCash/
 │   ├── test_gestion_tresorerie.py
 │   ├── test_persistance_json.py
 │   └── test_transaction.py
+├── docs/
+│   ├── CONCEPTION.md
+│   └── DIAGRAMME_UML.md
 ├── main.py                            # Point d'entrée et interface console interactive
 ├── README.md                          # Documentation du projet
 └── requirements.txt                   # Dépendances du projet
