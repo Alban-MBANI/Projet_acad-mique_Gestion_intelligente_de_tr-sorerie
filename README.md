@@ -43,31 +43,34 @@ Architecture du projet
 Le projet respecte le principe de séparation des responsabilités (SRP — Single Responsibility Principle) :
 
 SmartCash/
-├── data/
-│   └── smartcash.json                 # Fichier de sauvegarde des données
-├── models/                            # Objets métier et règles de validation
+│
+├── main.py
+│
+├── models/
 │   ├── __init__.py
-│   ├── compte_bancaire.py             # Modèle CompteBancaire et calcul du solde
-│   ├── facture.py                     # Modèle Facture, TypeFacture et statuts
-│   └── transaction.py                 # Modèle Transaction, TypeTransaction et catégories
-├── services/                          # Logique applicative et persistance
+│   ├── transaction.py
+│   ├── compte_bancaire.py
+│   └── facture.py
+│
+├── services/
 │   ├── __init__.py
-│   ├── analyse_tresorerie.py          # Génération de rapports et prévisions à 30 jours
-│   ├── gestion_tresorerie.py          # Coordination des règlements entre Facture et CompteBancaire
-│   └── persistance_json.py            # Sérialisation et désérialisation JSON
-├── tests/                             # Suite de tests unitaires (unittest)
-│   ├── test_analyse_tresorerie.py
+│   ├── gestion_tresorerie.py
+│   ├── analyse_tresorerie.py
+│   └── persistance_json.py
+│
+├── tests/
+│   ├── test_transaction.py
 │   ├── test_compte_bancaire.py
 │   ├── test_facture.py
 │   ├── test_gestion_tresorerie.py
-│   ├── test_persistance_json.py
-│   └── test_transaction.py
-├── docs/
-│   ├── CONCEPTION.md
-│   └── DIAGRAMME_UML.md
-├── main.py                            # Point d'entrée et interface console interactive
-├── README.md                          # Documentation du projet
-└── requirements.txt                   # Dépendances du projet
+│   ├── test_analyse_tresorerie.py
+│   └── test_persistance_json.py
+│
+├── data/
+│   └── smartcash.json
+│
+├── README.md
+└── requirements.txt
 
 
 Conception Orientée Objet & Diagramme de classes
